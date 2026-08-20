@@ -1,0 +1,7 @@
+the simple python program powerball_stats.py was my attempt to learn python web scrapping. I want now to build a better UI (using html and the flask framework) and using AI to analyse past draws to see if any bias patterns occured. I need the program to upon loading fetch all the previous draws not already fetched. The results should be stored in a database table. With all the previous draws in place they are sent to a LLM model for analysis. The model used is part of the program configuration which stores, among others, URL of the gaming site, LM models used and their corresponding API keys. I am looking for, from the analysis, the likely outcome for the next draw.
+
+
+
+opencode session:
+
+opencode -s ses_fe0e84383ffeyDzV2w7jpiQSvL

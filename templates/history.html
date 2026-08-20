@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Draw History &mdash; goPowerball</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>goPowerball</h1>
+  </header>
+
+  <nav class="nav">
+    <a href="{{ url_for('index') }}">Dashboard</a>
+    <a href="{{ url_for('history') }}" class="active">History</a>
+  </nav>
+
+  <section class="card">
+    <h2>Draw History <span class="date">{{ total }} draws &middot; page {{ page }} of {{ pages }}</span></h2>
+    <table class="history-table">
+      <thead>
+        <tr><th>Draw</th><th>Date</th><th>Main numbers</th><th>PB</th><th>Era</th></tr>
+      </thead>
+      <tbody>
+        {% for d in draws %}
+        <tr>
+          <td class="count">{{ d.draw_number }}</td>
+          <td>{{ d.draw_date }}</td>
+          <td>
+            <span class="balls inline">
+              {% for b in d.main_balls %}<span class="ball main small">{{ b }}</span>{% endfor %}
+            </span>
+          </td>
+          <td><span class="ball pb small">{{ d.powerball }}</span></td>
+          <td><span class="era era-{{ d.era }}">{{ d.era }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="pagination">
+      {% if page > 1 %}
+      <a class="btn" href="{{ url_for('history', page=page - 1) }}">&larr; Newer</a>
+      {% else %}
+      <span class="btn disabled">&larr; Newer</span>
+      {% endif %}
+      <span class="muted">Page {{ page }} / {{ pages }}</span>
+      {% if page < pages %}
+      <a class="btn" href="{{ url_for('history', page=page + 1) }}">Older &rarr;</a>
+      {% else %}
+      <span class="btn disabled">Older &rarr;</span>
+      {% endif %}
+    </div>
+  </section>
+</div>
+</body>
+</html>

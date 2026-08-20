@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>goPowerball &mdash; Australia Powerball Stats &amp; AI Analysis</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>goPowerball</h1>
+    <p class="subtitle">Australia Powerball draw history, statistics &amp; AI bias analysis</p>
+  </header>
+
+  <nav class="nav">
+    <a href="{{ url_for('index') }}" class="active">Dashboard</a>
+    <a href="{{ url_for('history') }}">History</a>
+  </nav>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="flashes">
+        {% for message in messages %}<div class="flash">{{ message }}</div>{% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <section class="status-bar">
+    <div class="status-item"><span class="status-label">Draws stored</span><span class="status-value">{{ count }}</span></div>
+    <div class="status-item"><span class="status-label">Date range</span><span class="status-value">{{ first_date or '&ndash;' }} &rarr; {{ last_date or '&ndash;' }}</span></div>
+    <div class="status-item"><span class="status-label">Current-era draws</span><span class="status-value">{{ current_count }} (from draw {{ current_start }})</span></div>
+    <div class="status-item"><span class="status-label">Last sync</span><span class="status-value">{{ last_sync or 'never' }}</span></div>
+    <form method="post" action="{{ url_for('sync') }}">
+      <button type="submit" class="btn">Re-sync now</button>
+    </form>
+  </section>
+
+  {% if latest %}
+  <section class="card">
+    <h2>Latest Draw &mdash; #{{ latest.draw_number }} <span class="date">{{ latest.draw_date }}</span></h2>
+    <div class="balls">
+      {% for b in latest.main_balls %}<span class="ball main">{{ b }}</span>{% endfor %}
+      <span class="ball pb">{{ latest.powerball }}</span>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="card">
+    <h2>Frequency Statistics <span class="date">current era (draw {{ current_start }} onwards)</span></h2>
+    <div class="freq-columns">
+      <div class="freq-col">
+        <h3>Main balls (1&ndash;{{ mb_max }})</h3>
+        <table class="freq-table">
+          <thead><tr><th>#</th><th>Freq</th><th></th></tr></thead>
+          <tbody>
+            {% set mb_top = mb_freq.values() | max if mb_freq else 0 %}
+            {% for n in range(1, mb_max + 1) %}
+            {% set f = mb_freq.get(n, 0) %}
+            <tr>
+              <td class="num"><span class="ball main small">{{ n }}</span></td>
+              <td class="count">{{ f }}</td>
+              <td class="bar-cell"><div class="bar" style="width: {{ (f / mb_top * 100) | round(1) if mb_top else 0 }}%"></div></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="freq-col">
+        <h3>Powerball (1&ndash;{{ pb_max }})</h3>
+        <table class="freq-table">
+          <thead><tr><th>#</th><th>Freq</th><th></th></tr></thead>
+          <tbody>
+            {% set pb_top = pb_freq.values() | max if pb_freq else 0 %}
+            {% for n in range(1, pb_max + 1) %}
+            {% set f = pb_freq.get(n, 0) %}
+            <tr>
+              <td class="num"><span class="ball pb small">{{ n }}</span></td>
+              <td class="count">{{ f }}</td>
+              <td class="bar-cell"><div class="bar pb-bar" style="width: {{ (f / pb_top * 100) | round(1) if pb_top else 0 }}%"></div></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="analysis">
+    <h2>AI Analysis</h2>
+    <form method="post" action="{{ url_for('analyze') }}" class="analyze-form" id="analyze-form">
+      <label for="model">Model:</label>
+      <select name="model" id="model">
+        {% for m in models %}
+        <option value="{{ m }}" {% if m == default_model %}selected{% endif %}>{{ m }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="btn btn-primary" id="analyze-btn">Run AI Analysis</button>
+      <span id="spinner" class="spinner hidden"></span>
+    </form>
+
+    {% if latest_analysis %}
+    <div class="analysis-result">
+      <p class="analysis-meta">
+        Model <strong>{{ latest_analysis.model }}</strong> &middot;
+        {{ latest_analysis.draws_analyzed }} draws analysed &middot;
+        {{ latest_analysis.created_at }} UTC
+      </p>
+      <div class="markdown-body">{{ latest_analysis.result_markdown | md | safe }}</div>
+    </div>
+    {% else %}
+    <p class="muted">No analysis run yet. Pick a model and hit the button.</p>
+    {% endif %}
+
+    {% if analyses | length > 1 %}
+    <details class="history">
+      <summary>Analysis history ({{ analyses | length }})</summary>
+      {% for a in analyses %}
+      <details class="history-item">
+        <summary>#{{ a.id }} &mdash; {{ a.model }} &middot; {{ a.created_at }} UTC &middot; {{ a.draws_analyzed }} draws</summary>
+        <div class="markdown-body">{{ a.result_markdown | md | safe }}</div>
+      </details>
+      {% endfor %}
+    </details>
+    {% endif %}
+  </section>
+
+  <footer>
+    <p>Lottery draws are independent random events. Any "patterns" or suggested numbers are for
+    entertainment only and do not improve your odds of winning. Data source: powerball.net
+    (not affiliated with The Lott / The Lottery Corporation).</p>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('analyze-form').addEventListener('submit', function () {
+    document.getElementById('analyze-btn').disabled = true;
+    document.getElementById('spinner').classList.remove('hidden');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# secrets and runtime artifacts
+config.json
+*.db
+__pycache__/
+.pytest_cache/

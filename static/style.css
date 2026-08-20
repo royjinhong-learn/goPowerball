@@ -1,0 +1,206 @@
+/* goPowerball dashboard styles */
+
+:root {
+  --bg: #0f1720;
+  --card: #182430;
+  --card-border: #26374a;
+  --text: #e6edf3;
+  --muted: #8fa3b8;
+  --accent: #e11d2e;
+  --accent-2: #f5a623;
+  --bar: #3b82f6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+
+header h1 { margin: 0 0 4px; font-size: 2rem; letter-spacing: 0.5px; }
+.subtitle { margin: 0 0 20px; color: var(--muted); }
+
+.flashes { margin-bottom: 16px; }
+.flash {
+  background: #1f3a2e;
+  border: 1px solid #2e5d47;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+}
+
+.status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+}
+.status-item { display: flex; flex-direction: column; }
+.status-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
+.status-value { font-weight: 600; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+.card h2 { margin-top: 0; font-size: 1.25rem; }
+.card h2 .date { color: var(--muted); font-size: 0.9rem; font-weight: 400; margin-left: 8px; }
+.card h3 { font-size: 1rem; color: var(--muted); margin: 8px 0; }
+
+/* nav menu */
+.nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--card-border);
+  padding-bottom: 10px;
+}
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 6px;
+}
+.nav a:hover { color: var(--text); }
+.nav a.active { color: var(--text); background: var(--card); border: 1px solid var(--card-border); }
+
+/* history table */
+.history-table { width: 100%; border-collapse: collapse; }
+.history-table th {
+  text-align: left;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--card-border);
+}
+.history-table td { padding: 5px 10px; border-bottom: 1px solid #1f2d3c; vertical-align: middle; }
+.history-table tr:hover td { background: #1c2a38; }
+.balls.inline { display: inline-flex; gap: 4px; margin: 0; }
+.balls.inline .ball.small { width: 26px; height: 26px; font-size: 0.75rem; }
+
+.era {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 8px;
+}
+.era-current { background: #1f3a2e; color: #6fd39b; }
+.era-legacy { background: #3a3320; color: var(--accent-2); }
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  justify-content: center;
+}
+.pagination .btn { text-decoration: none; }
+.pagination .btn.disabled { opacity: 0.4; pointer-events: none; }
+
+/* lottery balls */
+.balls { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.ball {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #222;
+  background: radial-gradient(circle at 30% 30%, #ffffff, #d9dee3);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+.ball.pb {
+  color: #fff;
+  background: radial-gradient(circle at 30% 30%, #f4515f, var(--accent));
+}
+.ball.small { width: 28px; height: 28px; font-size: 0.8rem; }
+
+/* frequency tables */
+.freq-columns { display: flex; flex-wrap: wrap; gap: 32px; }
+.freq-col { flex: 1 1 380px; min-width: 320px; }
+.freq-table { width: 100%; border-collapse: collapse; }
+.freq-table th { text-align: left; color: var(--muted); font-size: 0.8rem; padding: 4px 8px; }
+.freq-table td { padding: 2px 8px; }
+.freq-table .count { width: 48px; text-align: right; font-variant-numeric: tabular-nums; }
+.bar-cell { width: 100%; }
+.bar { height: 10px; border-radius: 5px; background: var(--bar); min-width: 1px; }
+.bar.pb-bar { background: var(--accent); }
+
+/* analysis */
+.analyze-form { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+select {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  padding: 7px 10px;
+}
+.btn {
+  background: #2c3e50;
+  color: var(--text);
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn:hover { background: #34495e; }
+.btn:disabled { opacity: 0.55; cursor: wait; }
+.btn-primary { background: var(--accent); border-color: var(--accent); }
+.btn-primary:hover { background: #c11828; }
+
+.analysis-meta { color: var(--muted); font-size: 0.9rem; }
+.analysis-result {
+  border-top: 1px solid var(--card-border);
+  padding-top: 12px;
+}
+
+.markdown-body h1, .markdown-body h2, .markdown-body h3 { margin: 14px 0 8px; }
+.markdown-body table { border-collapse: collapse; margin: 10px 0; }
+.markdown-body th, .markdown-body td { border: 1px solid var(--card-border); padding: 5px 10px; }
+.markdown-body th { background: #20303f; }
+.markdown-body code { background: #0b1118; padding: 1px 5px; border-radius: 4px; }
+.markdown-body ul, .markdown-body ol { padding-left: 22px; }
+
+.history { margin-top: 18px; }
+.history > summary { cursor: pointer; color: var(--muted); }
+.history-item { margin: 10px 0 10px 14px; }
+.history-item > summary { cursor: pointer; color: var(--accent-2); }
+
+.muted { color: var(--muted); }
+
+footer { color: var(--muted); font-size: 0.85rem; margin-top: 28px; }
+
+/* spinner */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--card-border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  display: inline-block;
+  animation: spin 0.8s linear infinite;
+}
+.spinner.hidden { display: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
